@@ -31,3 +31,5 @@ lo contrario.
 Pero TokenObtainPairView y TokenRefreshView de SimpleJWT solo tienen JSONParser configurado. AL recivir multipart -> 405
 Unsuported Media Type
 """
+
+SIMPLE_JWT["SIGNING_KEY"] = SECRET_KEY

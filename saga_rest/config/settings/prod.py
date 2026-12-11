@@ -7,6 +7,7 @@ SECRET_KEY = env("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
+
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 
 # Database
@@ -23,4 +24,9 @@ DATABASES = {
     }
 }
 
+REST_FRAMEWORK["DEFAULT_RENDERER_CLASSES"] = (
+    "rest_framework.renderers.JSONRenderer",
+)
 
+
+SIMPLE_JWT["SIGNING_KEY"] = SECRET_KEY
