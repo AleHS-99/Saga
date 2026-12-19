@@ -4,9 +4,6 @@ from base import *
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = "django-insecure-vo69n3dz))zum*wu6fp#q)=!8f0e!1=up2)h!zh6a4_izz8pbn"
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
 ALLOWED_HOSTS = ["*"]
 
 # Database
@@ -33,3 +30,11 @@ Unsuported Media Type
 """
 
 SIMPLE_JWT["SIGNING_KEY"] = SECRET_KEY
+
+SQLSERVER_CONFIG = {
+    "host": "127.0.0.1",
+    "port": "1433",
+    "zunpr": "ZunPR",
+    "user": "app_user",
+    "password": "SoloLectura",
+}

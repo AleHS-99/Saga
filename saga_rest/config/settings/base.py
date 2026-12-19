@@ -16,6 +16,9 @@ env = environ.Env(
 env_file = BASE_DIR / ".env"
 if env_file.exists():
     environ.Env.read_env(env_file)
+    
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = env("DEBUG") if env_file.exists() else True
 
 # Application definition
 
@@ -29,7 +32,9 @@ INSTALLED_APPS = [
     # terceros
     "rest_framework",
     "django_filters",
+    "corsheaders",
     #Apps
+    "apps.catalagos"
 ]
 
 MIDDLEWARE = [
@@ -138,4 +143,45 @@ SIMPLE_JWT = {
     "AUTH_HEADER_TYPES": ("Bearer",),
     "USER_ID_FIELD": "id",
     "USER_ID_CLAIM": "user_id",
+}
+
+#======================================================================
+# LOGGING
+#======================================================================
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "verbose": {
+            "format": "[{asctime} {levelname} {name} {message}]",
+            "style": "{",
+            "datefmt": "&Y-%m-%d %H:%M:%S",
+        },
+        "simple": {
+            "format": "{levelname} {message}",
+            "style": "{",
+        },
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHanlder",
+            "formatter": "verbose" if DEBUG else "simple",
+        },
+    },
+    "root": {
+        "handlers": ["console"],
+        "level": "INFO",
+    },
+    "loggers": {
+        "django": {
+            "handlers": ["console"],
+            "level": "INFO" if DEBUG else "WARNING",
+            "propagate": False,
+        },
+        "django_python3_ldap": {
+            "handlers": ["console"],
+            "level": "INFO" if DEBUG else "WARNING",
+            "propagate": False,
+        }
+    }
 }

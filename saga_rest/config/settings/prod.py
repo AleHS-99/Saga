@@ -4,9 +4,6 @@ from base import *
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = env("SECRET_KEY")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
-
 
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 
@@ -30,3 +27,55 @@ REST_FRAMEWORK["DEFAULT_RENDERER_CLASSES"] = (
 
 
 SIMPLE_JWT["SIGNING_KEY"] = SECRET_KEY
+
+SQLSERVER_CONFIG = {
+    "host": env("SQLSERVER_HOST"),
+    "port": env("SQLSERVER_PORT"),
+    "zunpr": env("SQLSERVER_ZUNPR"),
+    "user": env("SQLSERVER_USER"),
+    "password": env("SQLSERVER_PASSWORD")
+}
+
+#===============================================================#
+# LDAP / ACTIVE DIRECTORY
+#===============================================================#
+LDAP_CONFIG = {
+    "enabled": env.bool("LDAP_ENABLED"),
+    "server": env("LDAP_SERVER"),
+    "port": env.int("LDAP_PORT"),
+    "use_ssl": env.bool("LDAP_USE_SSL"),
+    "connect_timeout": env.int("LDAP_CONNECT_TIMEOUT"),
+    "bind_user": env("LDAP_BIND_USER"),
+    "bind_password": env("LDAP_BIND_PASSWORD"),
+    "search_base": env("LDAP_SEARCH_BASE"),
+    "domain": env("LDAP_DOMAIN"),
+}
+
+AUTHENTICATION_BACKENDS = [
+    "apps.users.ldap_backend.LDAPBackend",
+    "django.contrib.auth.backends.ModelBackend"
+]
+
+#===============================================================#
+# CORS
+#===============================================================#
+CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS")
+
+CORS_ALLOWED_HEADERS = [
+    "accept",
+    "authorization",
+    "content-type",
+    "origin",
+    "user-agent",
+    "x-csrftoken",
+    "x-requested-with",
+]
+
+CORS_ALLOW_METHODS = [
+    "DELETE",
+    "GET",
+    "OPTIONS",
+    "PATCH",
+    "POST",
+    "PUT"
+]
