@@ -10,7 +10,7 @@ class CatalogoModel(models.Model):
     )
     name = models.CharField(max_length=150, unique=True)
     activo = models.BooleanField(default=True, db_index=True)
-    sincroizado_en = models.DateTimeField(auto_now=True)
+    sincronizado_en = models.DateTimeField(auto_now=True)
     
     class Meta:
         abstract = True # Clave: no genera tabla, solo proporciona campos
